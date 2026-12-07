@@ -29,6 +29,12 @@ body {
     overflow-x: hidden;
 }
 
+.btn button{
+    text-decoration: underline;
+    color: var(--color-yellow);
+}
+
+
 @utility flex-center {
     @apply flex justify-center items-center;
 }

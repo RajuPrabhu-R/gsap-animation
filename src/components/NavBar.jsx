@@ -1,8 +1,13 @@
 import gsap from 'gsap'
 import { navLinks } from '../constants'
 import { useGSAP } from '@gsap/react'
+import { useState } from 'react'
 
 const NavBar = () => {
+
+    const [ isOpen, setIsopen ] = useState(false)
+
+    const toggleMenu = () => setIsopen(prev => !prev)
 
     useGSAP(() => {
         const navTween = gsap.timeline({
@@ -35,6 +40,12 @@ const NavBar = () => {
                     <a href={`#${nav.id}`}>{nav.title}</a>
                 </li>
             ))}
+
+           <button onClick={toggleMenu} className='menu-btn'>
+            menu { isOpen ? 'close' : 'Open' }
+           </button>
+
+           
         </ul>
        </div>
     </nav>
